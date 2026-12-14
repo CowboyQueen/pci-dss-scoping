@@ -1,0 +1,42 @@
+pci_requirement,what_it_requires,soc2_criteria,shared_evidence,reuse,why
+1.2.1,Network security control configuration standards are defined and maintained,CC6.6 and CC7.1,Firewall configuration standard and change records,Partial,Same document type but PCI needs it to cover every CDE firewall
+1.2.7,Firewall rule sets are reviewed at least every 6 months,CC6.6,Firewall rule review records,Partial,SOC 2 accepts periodic reviews while PCI requires every 6 months
+1.3.1,Inbound traffic to the CDE is restricted to what is needed,CC6.6,Firewall rule exports with business reasons,Partial,Same exports but PCI reviews them against the CDE boundary
+1.4.1,Network controls sit between trusted and untrusted networks,CC6.6,Network diagram and firewall placement,Full,The same diagram and rules show the boundary for both
+2.2.1,Configuration standards exist for all system components,CC7.1 and CC8.1,Hardening standards such as CIS Benchmarks,Partial,PCI needs standards for every in-scope component type
+2.2.2,Vendor default accounts are removed or disabled,CC6.1,Configuration scan results,Partial,SOC 2 covers it under access but PCI asks for it on every CDE device
+3.2.1,Stored account data is kept to the minimum with a retention policy,C1.1 and C1.2,Data retention policy and disposal records,Partial,SOC 2 confidentiality covers retention but PCI adds quarterly checks for card data
+3.3.1,Sensitive authentication data is not kept after approval,None,Data discovery scan of POS servers,None,PCI only. SOC 2 has no rule for magnetic stripe or PIN data
+3.4.1,Card numbers are masked when displayed,None,Screenshots of masked receipts and screens,None,PCI only
+3.5.1,Card numbers are unreadable wherever stored,CC6.1,Encryption configuration,Partial,SOC 2 encryption evidence helps but PCI names the methods allowed for card numbers
+4.2.1,Strong encryption protects card data on public networks,CC6.7,TLS and VPN configuration,Partial,Same configurations but PCI tests every card data path
+5.2.1,Anti-malware is deployed on systems at risk,CC6.8,Endpoint protection deployment report,Full,One deployment report serves both
+5.3.4,Anti-malware logs are enabled and kept,CC6.8 and CC7.2,Endpoint protection log settings,Partial,PCI adds its 12-month log retention
+6.3.1,Security vulnerabilities are identified and ranked,CC7.1,Vulnerability management procedure and scan reports,Full,One process and one set of reports serve both
+6.3.3,Critical patches are installed within one month,CC7.1,Patch reports with install dates,Partial,SOC 2 has no fixed deadline while PCI requires one month
+6.5.1,Changes to system components follow a change process,CC8.1,Change tickets with approvals and testing,Full,One change process serves both
+7.2.1,Access is based on job need and least privilege,CC6.1 and CC6.3,Access control policy and role definitions,Full,One access model serves both
+7.2.4,User accounts and access are reviewed at least every 6 months,CC6.2 and CC6.3,Access review records,Partial,SOC 2 accepts periodic reviews while PCI requires every 6 months
+8.2.6,Inactive accounts are removed within 90 days,CC6.2,Inactive account report,Partial,PCI sets the 90-day limit
+8.3.6,Passwords are at least 12 characters,CC6.1,Password policy settings,Partial,PCI sets the length
+8.4.2,MFA is required for all access into the CDE,CC6.1,MFA configuration,Partial,SOC 2 covers MFA generally while PCI requires it for every CDE login
+8.4.3,MFA is required for all remote network access,CC6.1 and CC6.6,Remote access MFA configuration and policy,Full,One remote access setup serves both
+9.2.1,Facility entry controls restrict physical access,CC6.4,Badge or key access records,Partial,PCI focuses on areas with card systems
+9.5.1,Card reading devices are protected from tampering,None,Device inventory and inspection logs,None,PCI only. Covers all 180 pump readers and 60 PIN pads
+10.2.1,Audit logs are enabled on all system components,CC7.2,Logging configuration and log samples,Partial,Same logging setup but PCI lists the events to capture
+10.4.1,Security logs are reviewed at least daily,CC7.2,Log review records or alert reports,Partial,PCI requires daily review
+10.5.1,Audit logs are kept 12 months with 3 months available,CC7.2,Log retention settings,Partial,PCI sets the retention periods
+10.6.1,System clocks are synchronized,None,Time sync configuration,None,PCI only
+11.3.1,Internal vulnerability scans run at least every 3 months,CC7.1,Quarterly internal scan reports,Partial,PCI requires quarterly scans and rescans until clean
+11.3.2,External scans run every 3 months by an Approved Scanning Vendor,None,ASV scan reports,None,PCI only
+11.4.1,Penetration testing is performed at least once a year,CC4.1 and CC7.1,Penetration test report,Partial,One test can serve both if it covers the CDE and PCI's method
+11.4.5,Segmentation is tested at least once a year and after changes,None,Segmentation test report,None,PCI only. It is what keeps store devices out of scope
+11.5.1,Intrusion detection watches CDE traffic,CC7.2,Intrusion detection alerts and settings,Partial,PCI requires coverage at the CDE boundary
+12.1.1,An information security policy is published and maintained,CC5.3 and CC2.2,Information security policy,Full,One policy serves both
+12.3.1,Targeted risk analyses support flexible requirements,CC3.2,Risk assessment records,Partial,SOC 2 risk assessment helps but PCI asks for an analysis per requirement
+12.5.2,PCI DSS scope is confirmed at least once a year,None,Scoping memo and system inventory,None,PCI only. This project is that evidence
+12.6.1,A security awareness program is in place,CC2.2 and CC1.4,Training records and completion reports,Full,One training program serves both
+12.7.1,Staff with access to the CDE are screened,CC1.4,Background check records,Full,One screening process serves both
+12.8.4,Service providers' PCI status is monitored yearly,CC9.2,Vendor reviews and AOCs,Partial,SOC 2 vendor reviews help but PCI requires each provider's AOC
+12.8.5,A responsibility matrix exists for each service provider,None,Signed responsibility matrix,None,PCI only
+12.10.1,An incident response plan exists and is ready,CC7.3 and CC7.4 and CC7.5,Incident response plan and test records,Partial,Same plan but PCI adds card brand notification steps
