@@ -1,20 +1,21 @@
 # Card Data Flow: Pump Fiction Inc.
 
-```mermaid
-flowchart LR
-    subgraph Store["Each store, 30 sites"]
-        PUMP[Pump card reader]
-        PIN[PIN pad]
-    end
+> Pump Fiction Inc. is a fictional company. All systems, data and sites are invented for this project.
 
-    subgraph RT["Royale Tech MSP"]
-    end
+## Estate overview
+![Estate overview](diagrams/01-estate-overview.svg)
 
-    subgraph CORP["Corporate, Azure and M365"]
-    end
+## Channel 1: payment at the pump
+![Pump payment](diagrams/02-channel-1-pump-payment.svg)
 
-    subgraph BK["Big Kahuna Petroleum"]
-    end
+## Channel 2: in-store register payment
+![Register payment](diagrams/03-channel-2-register-payment.svg)
 
-    PUMP -->|card data, unencrypted| NEXT1[???]
-```
+## Channel 3: online gift card purchase
+![Gift card purchase](diagrams/04-channel-3-online-gift-card.svg)
+
+## Store network segments
+![Store network segments](diagrams/05-store-network-sharing.svg)
+
+## Scope decision flowchart
+![Scope decision flowchart](diagrams/06-scope-decision-flowchart.svg)
