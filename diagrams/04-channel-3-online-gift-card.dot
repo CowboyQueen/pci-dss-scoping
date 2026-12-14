@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", fontsize=20, label=<<B>Channel 3: online gift card purchase</B>>, labelloc=t, labeljust=l, pad=0.4, nodesep=0.45, ranksep=0.8, splines=true, outputorder=edgesfirst];
+  node [fontname="DejaVu Sans", fontsize=13, fontcolor="#1B1D21"];
+  edge [fontname="DejaVu Sans", fontsize=11, fontcolor="#3A3E45", color="#6B7078", arrowsize=0.8];
+  cust [shape=box, style="rounded,filled", fillcolor="#F4F5F7", color="#8A8F98", penwidth=1.2, margin="0.22,0.10", label=<Customer browser>];
+  host [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B9BDC5" BGCOLOR="#FFFFFF"><TR><TD WIDTH="8" HEIGHT="46" BGCOLOR="#E0A800" FIXEDSIZE="TRUE"></TD><TD ALIGN="LEFT"><B>Website hosting, CMS and DNS</B><BR/><FONT POINT-SIZE="11" COLOR="#5B6068">Can change the Buy link</FONT></TD></TR></TABLE>>];
+  web [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B9BDC5" BGCOLOR="#FFFFFF"><TR><TD WIDTH="8" HEIGHT="46" BGCOLOR="#E0A800" FIXEDSIZE="TRUE"></TD><TD ALIGN="LEFT"><B>Pump Fiction website</B><BR/><FONT POINT-SIZE="11" COLOR="#5B6068">Controls the Buy link. Never receives card data</FONT></TD></TR></TABLE>>];
+  bkpage [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B9BDC5" BGCOLOR="#FFFFFF"><TR><TD WIDTH="8" HEIGHT="46" BGCOLOR="#FFFFFF" FIXEDSIZE="TRUE"></TD><TD ALIGN="LEFT"><B>Big Kahuna hosted payment page</B><BR/><FONT POINT-SIZE="11" COLOR="#5B6068">Collects card data. Covered by Big Kahuna&#x27;s AOC</FONT></TD></TR></TABLE>>];
+  bknet [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B9BDC5" BGCOLOR="#FFFFFF"><TR><TD WIDTH="8" HEIGHT="46" BGCOLOR="#FFFFFF" FIXEDSIZE="TRUE"></TD><TD ALIGN="LEFT"><B>Big Kahuna payment network</B><BR/><FONT POINT-SIZE="11" COLOR="#5B6068">Authorization</FONT></TD></TR></TABLE>>];
+  ful [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B9BDC5" BGCOLOR="#FFFFFF"><TR><TD WIDTH="8" HEIGHT="46" BGCOLOR="#FFFFFF" FIXEDSIZE="TRUE"></TD><TD ALIGN="LEFT"><B>Order and gift card fulfillment</B><BR/><FONT POINT-SIZE="11" COLOR="#5B6068">Issues the gift card number. No card data</FONT></TD></TR></TABLE>>];
+  host -> web [label="Serves"];
+  cust -> web [label="1. Browse, click Buy"];
+  web -> bkpage [label="2. Redirect, no card data"];
+  cust -> bkpage [label="3. Enters card data"];
+  bkpage -> bknet [label="4. Authorization"];
+  bkpage -> ful [label="5. Order confirmation, no card data"];
+  subgraph cluster_legend { label=<LEGEND>; fontsize=10; fontcolor="#5B6068"; color="#D5D8DE"; style="rounded"; margin=10;
+    legend [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="4" CELLPADDING="2"><TR><TD WIDTH="22" BGCOLOR="#3B82F6" FIXEDSIZE="TRUE" HEIGHT="12"></TD><TD ALIGN="LEFT">In scope: cardholder data environment (CDE)</TD></TR><TR><TD WIDTH="22" BGCOLOR="#E0A800" FIXEDSIZE="TRUE" HEIGHT="12"></TD><TD ALIGN="LEFT">In scope: connected-to or security-impacting</TD></TR><TR><TD WIDTH="22" BGCOLOR="#06B6D4" FIXEDSIZE="TRUE" HEIGHT="12"></TD><TD ALIGN="LEFT">Out of scope only if conditions hold</TD></TR><TR><TD WIDTH="22" BGCOLOR="#FFFFFF" FIXEDSIZE="TRUE" HEIGHT="12" BORDER="1" COLOR="#B9BDC5"></TD><TD ALIGN="LEFT">Third-party service provider: covered by its own AOC</TD></TR><TR><TD></TD><TD ALIGN="LEFT"><FONT COLOR="#5B6068">Rounded gray box: cardholder or customer</FONT></TD></TR><TR><TD></TD><TD ALIGN="LEFT"><FONT COLOR="#5B6068">Dashed line: to be confirmed or tested</FONT></TD></TR></TABLE>>];
+  }
+}
