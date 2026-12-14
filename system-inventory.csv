@@ -1,21 +1,21 @@
-system,location,what_it_does,touches_card_data
-Pump card reader,Each store forecourt,Reads customer cards at the fuel dispenser,Yes
-POS Register,Each store front counter,Both fuel and merchandise orders placed,Yes
-PinPad,Connected to each register,Reads cards and PINs for in-store sales,Yes
-POS Server,Back Office,Receives card data to be sent to Big Kahuna to process,Yes
-Store LAN-switches,back office,directs online traffic and applies protocols,Yes
-Firewall,back office,directs traffic and network segmentation for store,Yes
-Security Cameras,Inside and outside the store perimeters,surveillance,No
-Guest Wi-Fi,Inside and outside the store,Allows customers to connect to guest service internet,No
-Manager Computer,Back Office,Payroll-Email access and communication to corporate,No
-Employee Computer,Break area,used for employees to clock in and out and some training,No
-Third-Party ATM machine,Inside the store,Convenience for customers who need to withdraw cash,No
-Pump Fiction website,Online,Provides promotional content and gives ability to use link to Big Kahuna's site to purchase gift cards,No
-Royale Tech remote access,Off-site,provides remote support for registers and some pump (such as reboot or shutting them down),No
-Order and gift card fulfillment,On Big Kahuna's site,Confirms purchase and issues gift card/number,No
-Big Kahuna Payment network,Third-party environment,Processes credit-debit and gift card transactions,Yes
-Corporate Email,Corporate Azure environment,Communication,No
-Corporate Accounting,Corporate Azure and ERP system,process purchase orders and fuel deliveries,No
-Corporate Fuel Inventory,Corporate Azure and connection to fuel reading probes,reads tank levels for automatic fuel deliveries,No
-Azure Entra ID,Corporate Azure environment,Manages user accounts and logins for corporate and store systems,No
-Microsoft Endpoint and log collection,On devices in the store,antivirus protection and log collection for anomalies and threats,No
+system,location,what_it_does,touches_card_data,scope,reason
+Pump card reader,Each store forecourt,Reads customer cards at the fuel dispenser,Yes,CDE,Card data is entered into the system for processing
+POS Register,Each store front counter,Both fuel and merchandise orders placed,Yes,CDE,Card data is used for purchases and this device is connected to the network that processes CDE
+PinPad,Connected to each register,Reads cards and PINs for in-store sales,Yes,CDE,Card data is entered into the system for processing
+POS Server,Back Office,Receives card data to be sent to Big Kahuna to process,Yes,CDE,Brain where card data ends within the store network and sent to Big Kahuna for further processing
+Store LAN-switches,back office,directs online traffic and applies protocols,Yes,CDE,Carries unencrypted card data between card readers and the POS server and separates store networks
+Firewall,back office,directs traffic and network segmentation for store,Yes,CDE,Carries card data to Big Kahuna and enforces segmentation between the CDE and other store networks
+Security Cameras,Inside and outside the store perimeters,surveillance,No,Out of scope,Device is segmented and is not on the same network as the CDE
+Guest Wi-Fi,Inside and outside the store,Allows customers to connect to guest service internet,No,Out of scope,Device is segmented and is not on the same network as the CDE
+Manager Computer,Back Office,Payroll-Email access and communication to corporate,No,Out of scope,Device is segmented and is not on the same network as the CDE
+Employee Computer,Break area,used for employees to clock in and out and some training,No,Out of scope,Device is segmented and is not on the same network as the CDE
+Third-Party ATM machine,Inside the store,Convenience for customers who need to withdraw cash,No,Out of scope,Device has no connection to the store network and completely managed and operated outside of CDE
+Pump Fiction website,Online,Provides promotional content and gives ability to use link to Big Kahuna's site to purchase gift cards,No,Connected-to or security-impacting,No card data-but it controls the link to Big Kahuna's payment page-and a tampered link could send customers to a fake page
+Royale Tech remote access,Off-site,provides remote support for registers and some pump (such as reboot or shutting them down),No,Connected-to or security-impacting,Has access to the system and has ability to change the security of the CDE
+Order and gift card fulfillment,On Big Kahuna's site,Confirms purchase and issues gift card/number,No,Third-party service provider,Big Kahuna's environment-customers enter card details on Big Kahuna's page
+Big Kahuna Payment network,Third-party environment,Processes credit-debit and gift card transactions,Yes,Third-party service provider,Hosted by Big Kahuna-covered by its PCI AOC
+Corporate Email,Corporate Azure environment,Communication,No,Out of scope,Service is not connected to card data processing network
+Corporate Accounting,Corporate Azure and ERP system,process purchase orders and fuel deliveries,No,Connected-to or security-impacting,No card data directly but pulls sales information and handles disputes-so it can change the security of the CDE
+Corporate Fuel Inventory,Corporate Azure and connection to fuel reading probes,reads tank levels for automatic fuel deliveries,No,Connected-to or security-impacting,The system is tied to pump network so could impact the security of the CDE
+Azure Entra ID,Corporate Azure environment,Manages user accounts and logins for corporate and store systems,No,Connected-to or security-impacting,No card data-but it controls who can log in to store systems-so it can change the security of the CDE
+Microsoft Endpoint and log collection,On devices in the store,antivirus protection and log collection for anomalies and threats,No,Connected-to or security-impacting,No card data-but it does monitoring and informs on changes to the security of the CDE
