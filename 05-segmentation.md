@@ -34,7 +34,7 @@ Everything else into the CDE is denied by default.
 
 PCI DSS Requirement 11.4.5 requires a penetration test of segmentation controls at least once every 12 months and after any change to them. The tester must be qualified and independent of the team that manages the firewall.
 
-1. **Pick sample stores.** Start with 3 of the 30 stores. All stores use the same firewall template, so a sample works if the template is confirmed identical everywhere.
+1. **Pick sample stores.** Start with 3 of the 30 stores. A sample is only acceptable if the assessor or Big Kahuna agrees to it and every store is confirmed to use the same firewall template, for example by comparing rule exports from all 30.
 2. **Test from each out-of-scope segment.** Connect a test laptop to the camera, guest Wi-Fi and staff segments. Try to reach every CDE address with a full port scan and ping sweep.
 3. **Test from the fuel systems segment.** Confirm the tank gauge can reach corporate fuel inventory and nothing in the CDE.
 4. **Check the allowed rules.** Confirm each rule in the table above exists, is as narrow as possible, and has a business reason on file.

@@ -23,7 +23,7 @@ Pump Fiction handles about 3 million card transactions a year across all card br
 
 ## What would change with P2PE
 
-If Pump Fiction moved to a PCI-listed point-to-point encryption (P2PE) solution, card data would be encrypted inside the pump readers and PIN pads. The store network, POS server and switches would never see readable card data.
+If Pump Fiction moved to a PCI-listed point-to-point encryption (P2PE) solution, card data would be encrypted inside the pump readers and PIN pads and only decrypted inside the solution provider's secure decryption environment. The store network, POS server and switches would never see readable card data.
 
 | | Today | With P2PE |
 |---|---|---|
@@ -32,4 +32,7 @@ If Pump Fiction moved to a PCI-listed point-to-point encryption (P2PE) solution,
 | POS server in CDE | Yes | No |
 | Segmentation test needed to shrink scope | Yes | Much less depends on it |
 
-Big Kahuna must approve the P2PE solution, since it controls the approved POS and pump equipment.
+**Conditions for SAQ P2PE:**
+- Every card-present device must be part of the validated solution, including the outdoor pump readers. Some solutions do not cover unattended pump devices, so this must be confirmed before choosing one.
+- Pump Fiction still keeps a smaller set of requirements, such as inspecting devices for tampering, following the solution's instruction manual, and managing the solution provider.
+- Big Kahuna must approve the solution, since it controls the approved POS and pump equipment.
