@@ -1,60 +1,67 @@
-# Risk Assessment: Comps & Robbers Inc.
+# PCI DSS Scoping and SOC 2 Overlap: Pump Fiction Inc.
 
-*Comps & Robbers is fictional. The risks are not.*
+I scoped PCI DSS v4.0.1 for a 30-store fuel retailer across three payment channels and found that 33 of 41 key PCI DSS requirements can reuse SOC 2 evidence.
 
-A complete information security risk assessment for a fictional 40-person property valuation fintech. It includes a scoring method I defined, 11 scored threat scenarios in a risk register, including one AI risk, one risk formally accepted with sign-off, and a one-page executive summary.
+> Pump Fiction Inc. is a fictional company. All systems, data and sites are invented for this project.
 
-## The job this is built for
+This is Project 7 of Get Hired Month from the GRC Engineering Club.
 
-**GRC Security Analyst, Clear Capital.** The role asks for someone who can run risk assessments, evaluate whether controls work, and apply regulations such as GLBA, CCPA and GDPR.
+![Store network segments](diagrams/05-store-network-sharing.svg)
 
-This project is Project 5 of Get Hired Month from the GRC Engineering Club.
+## The job
+
+I built this for the Security GRC Analyst role at Euronet. [View the job posting on Workable](https://apply.workable.com/j/EF21EBA22E). The link may expire once the role is filled. The posting asks for audit readiness, evidence for SOC and PCI assessments, and working with technical teams to close control gaps.
+
+The club brief uses a fictional online store. I went with a chain of 30 branded fuel stations instead. Euronet works in card-present payments like ATMs and point-of-sale, and fuel retail is where I did my own PCI DSS work. Pump Fiction also sells gift cards online, so the project still has an e-commerce channel.
+
+Every Pump Fiction store has an ATM that a third party owns and runs. I scoped it out of Pump Fiction's PCI DSS scope only under a stated condition: it runs on its own cellular line with no connection to the store network. Deciding who owns a payment device and what it connects to is the same question Euronet answers for every ATM it places in someone else's store.
 
 ## What it proves
 
-| The job asks for | Where it is |
-|---|---|
-| Running risk assessments | The methodology and the risk register |
-| Evaluating whether controls work | Inherent and residual scores for every risk, with the current controls listed |
-| Applying GLBA, CCPA and GDPR | The regulatory applicability section of the methodology, a regulatory link on every risk, and the framework mapping |
-| Communicating risk to leadership | The executive summary |
-| Making and documenting risk decisions | The formal risk acceptance for R-08 |
+I can scope PCI DSS v4.0.1 for a merchant, mark the cardholder data environment and the segmentation boundary, and back up every decision with a reason. I can also pick the right self-assessment questionnaire and show where PCI DSS and SOC 2 can share evidence.
 
-## What is in this repository
+## What I built
+
+Files are numbered in the order I suggest reading them.
 
 | File | What it is |
 |---|---|
-| [00-company-profile.md](00-company-profile.md) | The fictional company: what it does, its people, technology, vendors and data |
-| [01-methodology.md](01-methodology.md) | How risks are scored and treated: likelihood and impact scales, risk appetite, acceptance rules, regulatory applicability |
-| [02-assets-and-data.md](02-assets-and-data.md) | Systems in scope ranked by criticality, and data types by sensitivity |
-| [risk-register.csv](risk-register.csv) | 11 risks with owners, controls, inherent and residual scores, treatments and due dates |
-| [03-risk-acceptance.md](03-risk-acceptance.md) | The formal acceptance of R-08, with rationale, compensating controls, sign-off and review date |
-| [04-executive-summary.md](04-executive-summary.md) | One page for leadership |
-| [05-framework-mapping.md](05-framework-mapping.md) | Every risk mapped to NIST CSF 2.0, NIST SP 800-53, ISO 27001 and 27002, SOC 2, GLBA, CCPA and CPRA, GDPR, plus the AI risk under the NIST AI RMF and ISO 42001 |
+| `01-scoping-memo.md` | One-page memo to leadership |
+| `02-data-flow.md` | Card data flow for all three payment channels, the store network segments, and a scope decision flowchart |
+| `03-system-inventory.csv` | 26 systems with the scope and reason for each one |
+| `04-pci-soc2-overlap.csv` | 41 key PCI DSS requirements mapped to SOC 2 criteria and shared evidence |
+| `05-segmentation.md` | The segmentation boundary and how to test it |
+| `06-assessment-path.md` | Merchant level, which SAQ fits each channel, and what P2PE would change |
+| `00-company-profile.md` | Background on the company and how it takes cards |
+| `diagrams/` | Graphviz DOT source files and SVG exports for every diagram |
 
-GitHub displays the CSV as a searchable table. Open `risk-register.csv` in the file list to see it.
+Out of the 41 key requirements in the overlap matrix, 33 can reuse SOC 2 evidence. 9 reuse it as is. 24 reuse it with something added, usually a set frequency, a deadline or a narrower CDE scope. The other 8 are PCI only, like segmentation testing, ASV scans and checking card readers for tampering.
+
+My [GRC Evidence Collector](https://github.com/CowboyQueen/grc-evidence-collector) already automates evidence collection from AWS and GitHub. The same approach could gather shared evidence like change records and access settings once for both audits.
 
 ## How to read it
 
-Start with the executive summary for the big picture. Then read the methodology to see how the scores were set, and the register to see every risk in detail. There is nothing to install or run.
+Start with the scoping memo. Then look at the diagrams in the data flow file. The inventory has the reason behind every scope decision, and the overlap matrix shows which evidence can be collected once for both audits. The company profile is there if you want background on Pump Fiction.
+
+After editing a diagram, rebuild it with `dot -Tsvg diagrams/01-estate-overview.dot -o diagrams/01-estate-overview.svg`.
 
 ## What I would do differently in production
 
-- **Score with the people who own the risks.** Here I scored every risk myself. In a real company each score would come out of a conversation with the risk owner, because they know their systems better than I do.
-- **Use real data for likelihood.** Incident history, phishing test results and vulnerability scan trends would replace my judgment for many of these scores.
-- **Keep the register in a GRC tool or a tracked system,** with reminders for due dates and review dates, instead of a CSV file.
-- **Confirm the regulatory calls with legal counsel.** The applicability decisions here are my reasoned judgment, not legal advice.
-- **Link each treatment to evidence,** so anyone can see whether a fix was actually completed.
+I would verify everything with evidence instead of assumptions. That means firewall rule exports from all 30 stores, a data discovery scan on the POS servers, and talking with store staff about how they actually take payments.
+
+I would also get the AOCs from Big Kahuna and Royale Tech first, since those decide which requirements belong to them. The 3-store segmentation sample would need sign-off from the assessor or acquirer. The overlap matrix covers 41 key requirements, and a full program would map all of them with links to the actual evidence files.
 
 ## What I learned
 
-*Draft for Juanita to rewrite in her own words.*
+I was surprised by how many systems are in scope without ever touching a card. Entra ID never sees a card number, but it controls who can log in to the POS server. I started asking what could change the security of the card data, not just where the card data goes.
 
-- Deciding when a regulation does not apply takes more thought than listing the ones that do. CCPA looked like it should apply until I worked through the GLBA exemption and the thresholds.
-- A risk register is only useful if every risk has an owner and a date. A score with no owner is just a number.
-- Accepting a risk is a real decision with conditions, not a way to make it disappear. Writing down what would end the acceptance early made it feel like a control instead of an excuse.
-- Inherent versus residual scores show the value of the controls already in place. They also show where a single control is carrying a lot of weight.
-- The fraud risk with fake appraisers reminded me that the biggest risks in a business are not always technical.
-- Building R-11, the AI risk, taught me the difference between control types. Detective and corrective controls like appraisals and disputes lower impact, but only a preventive control lowers likelihood.
-- There are three scores, not two. Residual is today with current controls, and target is after the fix. I first scored R-11's residual as if the fix were already done.
-- Mapping to frameworks is not just paperwork. Mapping to ISO 42001 is what showed me the register was missing an AI risk at all.
+Royale Tech runs the store systems, but Pump Fiction still owns PCI compliance. Outsourcing the work does not outsource the responsibility, so the company is listed as a service provider and its remote access tool is listed again as a connected system.
+
+The ATM taught me the opposite lesson. A payment device sitting inside the store is not automatically in scope. What matters is who owns it and what it connects to, and that decision has to be written down with its condition.
+
+I first marked the cameras and staff computers out of scope because they were segmented. A reviewer pushed back, and they were right. Segmentation only counts once it has been tested, so those devices are out of scope pending a test.
+
+The same review pointed out that P2PE only shrinks scope if every card device is part of the solution, including the outdoor pump readers. Pump readers are unattended devices, and not every P2PE solution covers them.
+
+The overlap matrix showed me how much of the work is shared. A team planning for both audits could collect most of its evidence once.
+
