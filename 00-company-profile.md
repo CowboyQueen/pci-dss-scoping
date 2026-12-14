@@ -12,7 +12,7 @@ The company has about 350 employees. Most work in the stores, and about 30 work 
 
 Pump Fiction takes card payments in three ways:
 
-- **At the pump:** each fuel dispenser has a card reader built in, so customers can pay without coming inside
+- **At the pump:** each store has 6 fuel dispensers with built-in card readers, so customers can pay without coming inside
 - **In-store:** each store has 2 POS registers with PIN pads for fuel, snacks and other items
 - **Online gift cards:** customers can buy Pump Fiction gift cards on the company website
 
@@ -37,13 +37,14 @@ IT is split between a small internal team and a managed service provider.
 - 2 help desk and systems administrators
 - 1 security and compliance analyst who owns the PCI DSS program
 
-The internal team runs corporate systems in Microsoft Azure and Microsoft 365, including email, accounting and fuel inventory, and the help desk for corporate staff.
+The internal team runs corporate systems in Microsoft Azure and Microsoft 365, including email, accounting and fuel inventory, and the help desk for corporate staff. Sales and dispute reports that reach corporate show only the last four digits of card numbers.
 
 **Royale Tech Solutions,** a fictional MSP, supports the store systems remotely:
 - POS registers and POS servers
 - Store networks, switches and firewalls
 - Pump connections to the POS
 
-Royale Tech connects to stores through a remote access tool. Pump Fiction remains responsible for PCI DSS compliance, even for work the MSP performs.
+Royale Tech connects to stores through a remote access tool. Royale Tech must use multi-factor authentication for all remote access. Pump Fiction remains responsible for PCI DSS compliance, even for work the MSP performs.
 
-Other systems at each store include security cameras, guest Wi-Fi and a back office PC for the store manager. An ATM at each store is owned and run by a separate third party.
+At each store, the firewall separates the card systems from everything else. Security cameras, guest Wi-Fi, the manager PC and the employee PC sit on separate networks, and the store manager PC has no access to POS back-office reports. Tank gauges sit on their own network and can only send tank levels to corporate. This segmentation has not yet been tested. An ATM at each store is owned and run by a separate third party on its own cellular line, with no connection to the store network.
+
