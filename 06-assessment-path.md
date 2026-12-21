@@ -17,7 +17,11 @@ Pump Fiction handles about 3 million card transactions a year across all card br
 | Pump and in-store | SAQ D for Merchants | Card data travels unencrypted across a store network with a POS server, remote access and other connected systems. Storage after approval is not verified, which rules out the simpler SAQs |
 | Online gift cards | SAQ A | All card entry happens on Big Kahuna's hosted page. Pump Fiction's website only controls the link |
 
-**Why not SAQ C?** SAQ C fits merchants with a payment system on an internet-connected network that does not store card data. Pump Fiction might qualify after it confirms the POS server stores nothing after approval. Until then, it cannot claim eligibility.
+**Payment page scripts (6.4.3 and 11.6.1)**
+
+We left 6.4.3 and 11.6.1 out of the matrix because the January 2025 SAQ A update removed them and replaced them with an eligibility requirement to confirm the site isn't vulnerable to script attacks. PCI SSC's follow-up FAQ clarified that this criterion applies to embedded iframes rather than pure redirects, and Pump Fiction redirects customers to Big Kahuna's hosted page. Even so, the page with our Buy button is still in scope because if someone tampered with that link or injected a script, they could send customers to a fake checkout page. To prove it's protected, I'd lock down site and DNS changes behind MFA and change approvals, enforce a strict Content Security Policy, and run automated monitoring that alerts if the redirect target or scripts ever change.
+
+**Why not SAQ C?** SAQ C requires an isolated payment application on a single-store LAN with no electronic card storage. Pump Fiction hasn't verified POS server storage, hasn't tested store segmentation, and has an MSP connecting remotely across 30 sites. SAQ D is the honest starting point until they prove segmentation or move every card device to validated P2PE.
 
 **Why not SAQ B-IP?** SAQ B-IP is only for standalone payment terminals that connect straight to the processor. Pump Fiction's readers send card data through a POS server.
 

@@ -19,7 +19,7 @@ A card breach at our stores could bring card brand fines passed through by Big K
 
 ## What is in scope
 
-I reviewed 26 systems and sorted each one by how it relates to card data. The full list with a reason for every decision is in `system-inventory.csv`.
+I reviewed 26 systems and sorted each one by how it relates to card data. The full list with a reason for every decision is in `03-system-inventory.csv`.
 
 | Category | Count | Examples |
 |---|---|---|
